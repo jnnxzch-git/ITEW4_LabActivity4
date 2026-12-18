@@ -1,6 +1,5 @@
 package com.example.labact3_itew4.ui.showcase
 
-import android.os.Build
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -39,7 +38,6 @@ fun ComponentShowcaseScreen(
     var expanded by rememberSaveable { mutableStateOf(false) }
     var status by rememberSaveable { mutableStateOf(Status.Pending) }
     var rating by rememberSaveable { mutableIntStateOf(4) }
-    val dynamicSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
     Scaffold(modifier = modifier) { padding ->
         Column(
@@ -53,9 +51,8 @@ fun ComponentShowcaseScreen(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Dynamic color", Modifier.weight(1f))
                 Switch(
-                    checked = useDynamic && dynamicSupported,
-                    onCheckedChange = onDynamicChange,
-                    enabled = dynamicSupported
+                    checked = useDynamic,
+                    onCheckedChange = onDynamicChange
                 )
             }
             KitTextField(
